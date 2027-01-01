@@ -570,6 +570,16 @@ footer[id] {
   scroll-margin-top: calc(var(--header-h) + 12px);
 }
 
+/* Defer rendering of below-the-fold sections for faster initial paint */
+.gallery-section,
+.reviews-section,
+.faq-section,
+.cta-section,
+.site-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
 .section-tag {
   display: inline-block;
   font-size: 0.78rem;

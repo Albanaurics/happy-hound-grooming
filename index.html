@@ -9,7 +9,8 @@
   <!-- Google Fonts: Fraunces (warm editorial serif) + Plus Jakarta Sans (clean friendly sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/hero-groom.webp" type="image/webp" fetchpriority="high" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -109,9 +110,13 @@
         <div class="hero-visual">
           <div class="hero-image-frame">
             <img
-              src="assets/hero-groom.jpg"
+              src="assets/hero-groom.webp"
               alt="Freshly groomed cream goldendoodle wrapped in a soft oatmeal towel in a sunlit boutique studio"
+              width="1080"
+              height="720"
               loading="eager"
+              decoding="async"
+              fetchpriority="high"
             />
           </div>
 
@@ -303,9 +308,12 @@
         <div class="philosophy-visual reveal">
           <div class="rounded-photo">
             <img
-              src="assets/spa-bath.jpg"
+              src="assets/spa-bath.webp"
               alt="Calm corgi enjoying a warm organic bubble bath in a bright porcelain grooming tub"
+              width="960"
+              height="720"
               loading="lazy"
+              decoding="async"
             />
           </div>
           <div class="stat-pill">
@@ -361,28 +369,28 @@
 
         <div class="gallery-grid">
           <figure class="gallery-card tall reveal">
-            <img src="assets/gallery-poodle.jpg" alt="Freshly groomed apricot miniature poodle wearing a sage linen bandana" loading="lazy" />
+            <img src="assets/gallery-poodle.webp" alt="Freshly groomed apricot miniature poodle wearing a sage linen bandana" width="840" height="840" loading="lazy" decoding="async" />
             <figcaption>
               <strong>Milo · Mini Poodle</strong>
               <span>Signature Teddy Trim</span>
             </figcaption>
           </figure>
           <figure class="gallery-card reveal">
-            <img src="assets/hero-groom.jpg" alt="Cream goldendoodle puppy smiling calmly after a warm bath" loading="lazy" />
+            <img src="assets/hero-groom.webp" alt="Cream goldendoodle puppy smiling calmly after a warm bath" width="1080" height="720" loading="lazy" decoding="async" />
             <figcaption>
               <strong>Waffles · Goldendoodle</strong>
               <span>Puppy’s First Spa</span>
             </figcaption>
           </figure>
           <figure class="gallery-card reveal">
-            <img src="assets/spa-bath.jpg" alt="Corgi relaxing in a bubble bath at Happy Hound" loading="lazy" />
+            <img src="assets/spa-bath.webp" alt="Corgi relaxing in a bubble bath at Happy Hound" width="960" height="720" loading="lazy" decoding="async" />
             <figcaption>
               <strong>Biscuit · Pembroke Corgi</strong>
               <span>De-Shed &amp; Oat Soak</span>
             </figcaption>
           </figure>
           <figure class="gallery-card wide reveal">
-            <img src="assets/gallery-retriever.jpg" alt="Golden retriever puppy looking happy with a shiny freshly brushed coat" loading="lazy" />
+            <img src="assets/gallery-retriever.webp" alt="Golden retriever puppy looking happy with a shiny freshly brushed coat" width="960" height="720" loading="lazy" decoding="async" />
             <figcaption>
               <strong>Clover · Golden Retriever</strong>
               <span>The Fresh Wash &amp; Blowout</span>
@@ -672,6 +680,6 @@
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
