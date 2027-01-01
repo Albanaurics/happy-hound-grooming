@@ -3,483 +3,675 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HAPPY HOUND — Bath &amp; Trim Studio</title>
-  <meta name="description" content="Warm, cage-free dog grooming and gentle bath &amp; trim care for everyday pups. 1-on-1 stylists, natural shampoos, and stress-free appointments at Happy Hound." />
+  <meta name="description" content="Happy Hound — A calm, cage-free boutique dog grooming studio offering organic baths, breed-standard trims, and gentle one-on-one spa care." />
+  <title>Happy Hound — Boutique Dog Grooming Studio</title>
 
+  <!-- Google Fonts: Fraunces (warm editorial serif) + Plus Jakarta Sans (clean friendly sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Skip link for accessibility -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
   <!-- Header / Navigation -->
-  <header class="site-header" id="siteHeader">
+  <header class="site-header" id="top">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="Happy Hound Home">
-        <span class="brand-monogram" aria-hidden="true">✦</span>
-        <span class="brand-text">
-          <strong>HAPPY HOUND</strong>
-          <small>Bath &amp; Trim Studio</small>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="18" fill="currentColor" opacity="0.12" />
+            <ellipse cx="18" cy="22.5" rx="6" ry="5" fill="currentColor" />
+            <ellipse cx="10.8" cy="16.2" rx="2.7" ry="3.4" transform="rotate(-18 10.8 16.2)" fill="currentColor" />
+            <ellipse cx="15.2" cy="11.6" rx="2.6" ry="3.3" transform="rotate(-6 15.2 11.6)" fill="currentColor" />
+            <ellipse cx="20.8" cy="11.6" rx="2.6" ry="3.3" transform="rotate(6 20.8 11.6)" fill="currentColor" />
+            <ellipse cx="25.2" cy="16.2" rx="2.7" ry="3.4" transform="rotate(18 25.2 16.2)" fill="currentColor" />
+          </svg>
         </span>
+        <span class="brand-text">Happy <span class="amp">Hound</span></span>
       </a>
 
-      <nav class="main-nav" aria-label="Primary Navigation">
-        <a href="#salon">Our Salon</a>
+      <nav class="nav-desktop" aria-label="Primary navigation">
         <a href="#services">Services</a>
+        <a href="#philosophy">Why Us</a>
         <a href="#gallery">Happy Pups</a>
-        <a href="#testimonials">Reviews</a>
-        <a href="#booking">Book Now</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
       </nav>
 
       <div class="header-actions">
-        <button class="btn btn-gold" data-open-booking>Book a Visit</button>
+        <a href="tel:+919876543210" class="header-phone" aria-label="Call us at +91 98765 43210">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>+91 98765 43210</span>
+        </a>
+        <button class="btn btn-primary btn-sm" data-open-booking>Book a Groom</button>
         <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+          <span></span>
           <span></span>
           <span></span>
         </button>
       </div>
     </div>
-
-    <!-- Mobile Navigation Drawer -->
-    <div class="mobile-nav" id="mobileNav" aria-hidden="true">
-      <nav aria-label="Mobile Navigation">
-        <a href="#salon">Our Salon</a>
-        <a href="#services">Services</a>
-        <a href="#gallery">Happy Pups</a>
-        <a href="#testimonials">Reviews</a>
-        <a href="#booking">Book Now</a>
-        <button class="btn btn-gold mobile-book-btn" data-open-booking>Book a Visit</button>
-      </nav>
-    </div>
   </header>
 
-  <main id="top">
+  <!-- Mobile / Tablet Navigation Drawer -->
+  <div class="mobile-nav-backdrop" id="mobileNavBackdrop" hidden></div>
+  <aside class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
+    <div class="mobile-nav-head">
+      <span class="brand-text">Happy <span class="amp">Hound</span></span>
+      <button class="menu-close" id="menuClose" aria-label="Close menu">&times;</button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="#services">Services &amp; Pricing</a>
+      <a href="#philosophy">Why Pet Parents Love Us</a>
+      <a href="#gallery">Happy Pups Gallery</a>
+      <a href="#reviews">Client Reviews</a>
+      <a href="#faq">FAQ</a>
+      <a href="#visit">Visit &amp; Hours</a>
+    </nav>
+    <div class="mobile-nav-footer">
+      <button class="btn btn-primary btn-block" data-open-booking>Book a Groom</button>
+      <a href="tel:+919876543210" class="btn btn-secondary btn-block">Call +91 98765 43210</a>
+      <p class="mobile-nav-meta">Tue–Sun · 8:30 AM – 6:00 PM<br />418 SE Hawthorne Blvd, Portland</p>
+    </div>
+  </aside>
+
+  <main id="main">
     <!-- Hero Section -->
     <section class="hero">
-      <div class="hero-media">
-        <img src="assets/hero-poodle.jpg" alt="Freshly groomed white standard poodle looking calm and proud" />
-        <div class="hero-overlay"></div>
-      </div>
-
-      <div class="container hero-content">
-        <p class="eyebrow">Calm &bull; Cage-Free &bull; Caring</p>
-        <h1 class="hero-title">
-          Gentle Grooming for<br />
-          Very <em>Happy</em> Hounds.
-        </h1>
-        <p class="hero-subtitle">
-          Gentle, one-on-one grooming in a quiet, welcoming salon. With natural pet-safe shampoos and patient stylists, your best friend goes home clean, comfortable, and wagging.
-        </p>
-        <div class="hero-ctas">
-          <button class="btn btn-gold btn-lg" data-open-booking>Book an Appointment</button>
-          <a href="#services" class="btn btn-outline-light btn-lg">View Services &amp; Pricing</a>
-        </div>
-      </div>
-
-      <div class="hero-trust">
-        <div class="container trust-grid">
-          <span>100% Cage-Free Care</span>
-          <span>1-on-1 Groomers</span>
-          <span>Natural, Gentle Products</span>
-          <span>Puppies &amp; Seniors Welcome</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Trust / Community Strip -->
-    <section class="press-strip" aria-label="Why Pet Parents Choose Happy Hound">
-      <div class="container press-inner">
-        <span class="press-label">Trusted By Owners</span>
-        <div class="press-logos">
-          <span>4.9 &#9733; Google Reviews</span>
-          <span>Fear-Free Certified</span>
-          <span>Vet Recommended</span>
-          <span>5,000+ Happy Pups</span>
-          <span>Family Owned</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Our Salon / Philosophy -->
-    <section class="atelier section" id="salon">
-      <div class="container atelier-grid">
-        <div class="atelier-media">
-          <div class="image-frame">
-            <img src="assets/salon-suite.jpg" alt="Bright, peaceful dog grooming bath area with warm stone tub and soft towels" />
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Fear-Free Certified · Cage-Free Studio
           </div>
-          <div class="atelier-caption-card">
-            <span class="stat-num">1:1</span>
-            <p>One dedicated groomer per dog from bath to brush-out—never rushed, never crowded.</p>
-          </div>
-        </div>
-
-        <div class="atelier-copy">
-          <p class="eyebrow eyebrow-dark">Why Happy Hound</p>
-          <h2 class="section-title">
-            A calm, happy grooming day for dogs of <em>all</em> kinds.
-          </h2>
-          <p class="lead">
-            Grooming shouldn’t feel loud or stressful. At Happy Hound, we keep our space quiet and cozy so even shy, wiggly, or first-time pups can relax and enjoy getting fresh.
+          <h1>Gentle grooming that leaves every pup <span class="italic-accent">wagging.</span></h1>
+          <p class="hero-lead">
+            One-on-one spa baths, breed-standard haircuts, and warm, unhurried care using 100% organic botanical shampoos — designed for dogs who deserve a calm salon day.
           </p>
-          <p class="body-muted">
-            Every visit starts with a quick check-in about your dog’s coat, skin, and comfort level. We use gentle plant-based shampoos, soft hand-drying instead of harsh cage dryers, and plenty of patience—treating every dog like family.
-          </p>
+          <div class="hero-cta-row">
+            <button class="btn btn-primary btn-lg" data-open-booking>Book an Appointment</button>
+            <a href="#services" class="btn btn-secondary btn-lg">See Services &amp; Rates</a>
+          </div>
+          <div class="hero-trust-row">
+            <div class="trust-stars" aria-label="4.9 out of 5 stars">
+              <span aria-hidden="true">★★★★★</span>
+            </div>
+            <p><strong>4.9 / 5</strong> from <strong>280+ local dog parents</strong></p>
+          </div>
+        </div>
 
-          <div class="pillars">
-            <div class="pillar">
-              <span class="pillar-index">I.</span>
-              <div>
-                <h3>Calm &amp; Cage-Free</h3>
-                <p>No waiting in loud crates. Appointments are spaced out so your dog goes straight to care.</p>
-              </div>
+        <div class="hero-visual">
+          <div class="hero-image-frame">
+            <img
+              src="assets/hero-groom.jpg"
+              alt="Freshly groomed cream goldendoodle wrapped in a soft oatmeal towel in a sunlit boutique studio"
+              loading="eager"
+            />
+          </div>
+
+          <div class="hero-floating-card hero-card-top">
+            <span class="floating-icon sage" aria-hidden="true">🌿</span>
+            <div>
+              <strong>100% Organic</strong>
+              <span>Oatmeal &amp; aloe formulas</span>
             </div>
-            <div class="pillar">
-              <span class="pillar-index">II.</span>
-              <div>
-                <h3>Gentle, Natural Products</h3>
-                <p>Hypoallergenic, soap-free shampoos and soothing balms safe for sensitive skin and puppies.</p>
-              </div>
-            </div>
-            <div class="pillar">
-              <span class="pillar-index">III.</span>
-              <div>
-                <h3>Tailored to Your Pup</h3>
-                <p>Whether you want a tidy trim, breed cut, or just a super fresh bath, we style to fit your life.</p>
-              </div>
+          </div>
+
+          <div class="hero-floating-card hero-card-bottom">
+            <span class="floating-icon terra" aria-hidden="true">♥</span>
+            <div>
+              <strong>1-on-1 Calm Care</strong>
+              <span>No noisy drying cages</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Services & Pricing Menu -->
-    <section class="services section section-tinted" id="services">
+    <!-- Trust Marquee / Strip -->
+    <section class="trust-strip" aria-label="Studio highlights">
+      <div class="container trust-strip-inner">
+        <div class="strip-item">
+          <span class="strip-dot" aria-hidden="true"></span>
+          <span>Cage-Free Environment</span>
+        </div>
+        <div class="strip-item">
+          <span class="strip-dot" aria-hidden="true"></span>
+          <span>Fear-Free Certified Stylists</span>
+        </div>
+        <div class="strip-item">
+          <span class="strip-dot" aria-hidden="true"></span>
+          <span>Sensitive-Skin Botanicals</span>
+        </div>
+        <div class="strip-item">
+          <span class="strip-dot" aria-hidden="true"></span>
+          <span>Complimentary Photo Update</span>
+        </div>
+        <div class="strip-item">
+          <span class="strip-dot" aria-hidden="true"></span>
+          <span>All Breeds &amp; Rescues Welcome</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services & Dynamic Size-Based Pricing -->
+    <section class="section services-section" id="services">
       <div class="container">
-        <div class="section-header center">
-          <p class="eyebrow eyebrow-dark">Services &amp; Pricing</p>
-          <h2 class="section-title">Simple, Loving <em>Grooming</em></h2>
-          <p class="section-desc">
-            Honest, upfront pricing based on your dog’s size and coat. Select any package below to reserve your preferred day.
-          </p>
+        <div class="section-header centered">
+          <span class="section-tag">Transparent Pricing</span>
+          <h2>Choose your pup’s size to see exact rates.</h2>
+          <p>Every visit includes a warm hydro-massage bath, gentle hand-blowout, ear cleaning, nail trim, and plenty of praise.</p>
         </div>
 
-        <!-- Category Tabs -->
-        <div class="tabs" role="tablist" aria-label="Grooming Service Categories">
-          <button class="tab active" role="tab" aria-selected="true" data-category="full">Full Grooming</button>
-          <button class="tab" role="tab" aria-selected="false" data-category="bath">Bath &amp; Brush</button>
-          <button class="tab" role="tab" aria-selected="false" data-category="wellness">Skin &amp; Coat Care</button>
-          <button class="tab" role="tab" aria-selected="false" data-category="addons">Quick Add-Ons</button>
+        <!-- Size Selector Tabs -->
+        <div class="size-selector" role="tablist" aria-label="Dog size selector">
+          <button class="size-tab active" role="tab" aria-selected="true" data-size="small">
+            <strong>Small</strong>
+            <span>Under 20 lbs</span>
+          </button>
+          <button class="size-tab" role="tab" aria-selected="false" data-size="medium">
+            <strong>Medium</strong>
+            <span>20–50 lbs</span>
+          </button>
+          <button class="size-tab" role="tab" aria-selected="false" data-size="large">
+            <strong>Large</strong>
+            <span>50–80 lbs</span>
+          </button>
+          <button class="size-tab" role="tab" aria-selected="false" data-size="xl">
+            <strong>XL</strong>
+            <span>80+ lbs</span>
+          </button>
         </div>
 
-        <!-- Service Cards Grid (populated by JS) -->
-        <div class="services-grid" id="servicesGrid" aria-live="polite"></div>
+        <!-- Packages Grid -->
+        <div class="pricing-grid">
+          <article class="service-card reveal">
+            <div class="service-card-top">
+              <span class="service-meta" data-duration="wash">~60 min</span>
+              <h3>The Fresh Wash</h3>
+              <p class="service-desc">Ideal between full haircuts to keep coats plush, clean, and delightfully soft.</p>
+            </div>
+            <div class="service-price-row">
+              <span class="price-value" data-price="wash">₹999</span>
+              <span class="price-note">starting rate</span>
+            </div>
+            <ul class="service-features">
+              <li>Double organic oatmeal bath</li>
+              <li>Warm fluff hand-dry &amp; brush-out</li>
+              <li>Gentle ear cleaning &amp; nail trim</li>
+              <li>Natural botanical coat mist</li>
+            </ul>
+            <button class="btn btn-secondary btn-block" data-open-booking data-service="The Fresh Wash">Book Fresh Wash</button>
+          </article>
 
-        <div class="services-note">
-          <p>Every full appointment includes a nail trim, ear cleaning, warm hand blow-dry, and lots of treats and belly rubs.</p>
+          <article class="service-card featured reveal">
+            <span class="popular-badge">Most Loved</span>
+            <div class="service-card-top">
+              <span class="service-meta" data-duration="full">~110 min</span>
+              <h3>The Signature Groom</h3>
+              <p class="service-desc">Our full head-to-tail spa session with a custom breed-standard or teddy-bear cut.</p>
+            </div>
+            <div class="service-price-row">
+              <span class="price-value" data-price="full">₹1,599</span>
+              <span class="price-note">starting rate</span>
+            </div>
+            <ul class="service-features">
+              <li>Everything in The Fresh Wash</li>
+              <li>Full custom scissor haircut &amp; style</li>
+              <li>Sanitary trim &amp; paw-pad tidying</li>
+              <li>Blueberry facial &amp; paw balm massage</li>
+            </ul>
+            <button class="btn btn-primary btn-block" data-open-booking data-service="The Signature Groom">Book Signature Groom</button>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-card-top">
+              <span class="service-meta" data-duration="deshed">~90 min</span>
+              <h3>De-Shed &amp; Revival</h3>
+              <p class="service-desc">Designed for double-coated friends to reduce shedding at home by up to 80%.</p>
+            </div>
+            <div class="service-price-row">
+              <span class="price-value" data-price="deshed">₹1,299</span>
+              <span class="price-note">starting rate</span>
+            </div>
+            <ul class="service-features">
+              <li>Undercoat release soak &amp; conditioner</li>
+              <li>High-velocity quiet air blow-out</li>
+              <li>Deep rake &amp; carding de-shed treatment</li>
+              <li>Paw pad trim, nails &amp; ear care</li>
+            </ul>
+            <button class="btn btn-secondary btn-block" data-open-booking data-service="De-Shed & Revival">Book De-Shed</button>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-card-top">
+              <span class="service-meta" data-duration="puppy">~45 min</span>
+              <h3>Puppy’s First Spa</h3>
+              <p class="service-desc">A slow, positive introduction for pups under 6 months so they grow up loving grooming.</p>
+            </div>
+            <div class="service-price-row">
+              <span class="price-value" data-price="puppy">₹799</span>
+              <span class="price-note">flat intro rate</span>
+            </div>
+            <ul class="service-features">
+              <li>Tearless chamomile puppy bath</li>
+              <li>Gentle sound &amp; dryer desensitization</li>
+              <li>Face, feet &amp; fanny mini-tidy</li>
+              <li>First-groom keepsake photo card</li>
+            </ul>
+            <button class="btn btn-secondary btn-block" data-open-booking data-service="Puppy’s First Spa">Book Puppy Intro</button>
+          </article>
+        </div>
+
+        <!-- À La Carte Add-Ons -->
+        <div class="addons-bar reveal">
+          <div class="addons-header">
+            <h3>Popular Add-Ons</h3>
+            <p>Tack these onto any appointment, or book as a quick walk-in tidy.</p>
+          </div>
+          <div class="addons-grid">
+            <div class="addon-item">
+              <span>Nail Buff &amp; Grind</span>
+              <strong>₹350</strong>
+            </div>
+            <div class="addon-item">
+              <span>Mint Tooth Brushing</span>
+              <strong>₹250</strong>
+            </div>
+            <div class="addon-item">
+              <span>Soothing Paw Balm</span>
+              <strong>₹200</strong>
+            </div>
+            <div class="addon-item">
+              <span>Blueberry Tear-Stain Facial</span>
+              <strong>₹300</strong>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Happy Pups Gallery -->
-    <section class="gallery section section-dark" id="gallery">
+    <!-- Philosophy / Why Us -->
+    <section class="section philosophy-section" id="philosophy">
+      <div class="container philosophy-grid">
+        <div class="philosophy-visual reveal">
+          <div class="rounded-photo">
+            <img
+              src="assets/spa-bath.jpg"
+              alt="Calm corgi enjoying a warm organic bubble bath in a bright porcelain grooming tub"
+              loading="lazy"
+            />
+          </div>
+          <div class="stat-pill">
+            <strong>6+ Years</strong>
+            <span>Gentle neighborhood grooming</span>
+          </div>
+        </div>
+
+        <div class="philosophy-content reveal">
+          <span class="section-tag">Our Philosophy</span>
+          <h2>A calm studio built for dogs, not assembly lines.</h2>
+          <p class="section-lead">
+            Most salons rush pets through loud rooms and stacked holding crates. We take one dog per stylist at a time—with soft music, warm towels, and breaks whenever your pup needs one.
+          </p>
+
+          <div class="feature-list">
+            <div class="feature-item">
+              <div class="feature-icon" aria-hidden="true">01</div>
+              <div>
+                <h3>One-on-One Appointments</h3>
+                <p>No waiting hours in a cage. Your dog arrives, gets pampered, and is ready to head home in a clean, calm stretch.</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon" aria-hidden="true">02</div>
+              <div>
+                <h3>Allergy-Friendly Botanicals</h3>
+                <p>We stock sulfate-free, fragrance-light shampoos infused with colloidal oatmeal, chamomile, and organic aloe.</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon" aria-hidden="true">03</div>
+              <div>
+                <h3>Text Updates &amp; Fresh Photos</h3>
+                <p>You’ll get a friendly text 20 minutes before pickup—plus a portrait of your freshly fluffed best friend.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="section gallery-section" id="gallery">
       <div class="container">
-        <div class="section-header gallery-header">
+        <div class="section-header row-header">
           <div>
-            <p class="eyebrow">Fresh Out of the Tub</p>
-            <h2 class="section-title light">Happy <em>Pups</em></h2>
+            <span class="section-tag">Fresh From The Tub</span>
+            <h2>Happy pups leaving with extra bounce.</h2>
           </div>
-          <div class="filter-pills" role="group" aria-label="Filter gallery by service">
-            <button class="pill active" data-filter="all">All</button>
-            <button class="pill" data-filter="full-groom">Full Groom</button>
-            <button class="pill" data-filter="bath">Bath &amp; Spa</button>
-            <button class="pill" data-filter="tidy">Face &amp; Trim</button>
-          </div>
+          <p class="row-header-note">Every coat is hand-scissored and tailored to your dog’s comfort and daily adventures.</p>
         </div>
 
-        <div class="gallery-grid" id="galleryGrid">
-          <article class="gallery-card" data-tag="full-groom" tabindex="0"
-            data-title="Duchess — Afghan Hound"
-            data-credit="Full Bath &amp; Silk Brush-Out &bull; Groomed by Elena"
-            data-note="A gentle detangling wash, hydrating coat mask, and patient hand blow-dry to leave her long coat soft, glossy, and knot-free."
-            data-img="assets/red-carpet-afghan.jpg">
-            <img src="assets/red-carpet-afghan.jpg" alt="Golden Afghan Hound with clean silky coat" />
-            <div class="gallery-overlay">
-              <span class="tag-label">Full Groom</span>
-              <h3>Duchess</h3>
-              <p>Afghan Hound &bull; Brush-Out</p>
-            </div>
-          </article>
-
-          <article class="gallery-card" data-tag="bath" tabindex="0"
-            data-title="Mochi — Cream French Bulldog"
-            data-credit="Oatmeal Bath &amp; Paw Balm &bull; Groomed by Marcus"
-            data-note="Warm soothing oatmeal soak, gentle face-fold cleaning, nail trim, and a cozy towel wrap—finished with organic nose and paw balm."
-            data-img="assets/spa-frenchie.jpg">
-            <img src="assets/spa-frenchie.jpg" alt="Cream French Bulldog wrapped in a warm white towel" />
-            <div class="gallery-overlay">
-              <span class="tag-label">Bath &amp; Spa</span>
-              <h3>Mochi</h3>
-              <p>French Bulldog &bull; Oatmeal Bath</p>
-            </div>
-          </article>
-
-          <article class="gallery-card" data-tag="tidy" tabindex="0"
-            data-title="Winston — Cavalier King Charles"
-            data-credit="Tidy Trim &amp; Conditioning Rinse &bull; Groomed by Sofia"
-            data-note="A light feathering tidy, clean ear ears, trimmed paw pads, and a shiny, cuddly coat that stays fresh for weeks."
-            data-img="assets/cavalier-editorial.jpg">
-            <img src="assets/cavalier-editorial.jpg" alt="Cavalier King Charles Spaniel sitting on velvet armchair" />
-            <div class="gallery-overlay">
-              <span class="tag-label">Face &amp; Trim</span>
-              <h3>Winston</h3>
-              <p>Cavalier &bull; Tidy Trim</p>
-            </div>
-          </article>
-
-          <article class="gallery-card" data-tag="full-groom" tabindex="0"
-            data-title="Bijou — Standard Poodle"
-            data-credit="Full Poodle Cut &amp; Fluff Dry &bull; Groomed by Elena"
-            data-note="Classic rounded silhouette, gentle pearl-brightening bath, neat sanitary trim, and velvety soft ears."
-            data-img="assets/hero-poodle.jpg">
-            <img src="assets/hero-poodle.jpg" alt="White Standard Poodle freshly groomed" />
-            <div class="gallery-overlay">
-              <span class="tag-label">Full Groom</span>
-              <h3>Bijou</h3>
-              <p>Standard Poodle &bull; Full Cut</p>
-            </div>
-          </article>
+        <div class="gallery-grid">
+          <figure class="gallery-card tall reveal">
+            <img src="assets/gallery-poodle.jpg" alt="Freshly groomed apricot miniature poodle wearing a sage linen bandana" loading="lazy" />
+            <figcaption>
+              <strong>Milo · Mini Poodle</strong>
+              <span>Signature Teddy Trim</span>
+            </figcaption>
+          </figure>
+          <figure class="gallery-card reveal">
+            <img src="assets/hero-groom.jpg" alt="Cream goldendoodle puppy smiling calmly after a warm bath" loading="lazy" />
+            <figcaption>
+              <strong>Waffles · Goldendoodle</strong>
+              <span>Puppy’s First Spa</span>
+            </figcaption>
+          </figure>
+          <figure class="gallery-card reveal">
+            <img src="assets/spa-bath.jpg" alt="Corgi relaxing in a bubble bath at Happy Hound" loading="lazy" />
+            <figcaption>
+              <strong>Biscuit · Pembroke Corgi</strong>
+              <span>De-Shed &amp; Oat Soak</span>
+            </figcaption>
+          </figure>
+          <figure class="gallery-card wide reveal">
+            <img src="assets/gallery-retriever.jpg" alt="Golden retriever puppy looking happy with a shiny freshly brushed coat" loading="lazy" />
+            <figcaption>
+              <strong>Clover · Golden Retriever</strong>
+              <span>The Fresh Wash &amp; Blowout</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- Reviews / Testimonials -->
-    <section class="testimonials section" id="testimonials">
+    <!-- Reviews Section -->
+    <section class="section reviews-section" id="reviews">
       <div class="container">
-        <div class="section-header center">
-          <p class="eyebrow eyebrow-dark">Happy Dog Parents</p>
-          <h2 class="section-title">Loved by <em>Locals</em></h2>
+        <div class="section-header centered">
+          <span class="section-tag">Kind Words</span>
+          <h2>Loved by dogs—and the humans who spoil them.</h2>
         </div>
 
-        <div class="quote-carousel" aria-live="polite">
-          <button class="carousel-btn" id="prevQuote" aria-label="Previous review">&larr;</button>
-          <div class="quote-stage">
-            <blockquote id="quoteText">
-              &ldquo;The only groomer our Golden actually gets excited to walk into! He comes home smelling fresh, super soft, and completely relaxed—never stressed.&rdquo;
-            </blockquote>
-            <cite id="quoteAuthor">Sarah M. &bull; Golden Retriever Mom</cite>
-          </div>
-          <button class="carousel-btn" id="nextQuote" aria-label="Next review">&rarr;</button>
-        </div>
+        <div class="reviews-grid">
+          <blockquote class="review-card reveal">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>“Our rescue terrier used to tremble at the door of every groomer. At Happy Hound he literally trots right in for Maya. Worth every penny.”</p>
+            <footer>
+              <strong>Hannah &amp; Toby</strong>
+              <span>Scruffy Terrier Mix</span>
+            </footer>
+          </blockquote>
 
-        <div class="carousel-dots" id="quoteDots" role="tablist" aria-label="Review slides"></div>
+          <blockquote class="review-card reveal">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>“Best teddy-bear cut our poodle has ever had. His coat stays impossibly soft for weeks and they always send the cutest pickup photo.”</p>
+            <footer>
+              <strong>David &amp; Miso</strong>
+              <span>Apricot Mini Poodle</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="review-card reveal">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>“Finally a studio that actually listens! They kept our golden’s feathers natural, tackled the shedding, and he smelled subtly clean instead of perfumed.”</p>
+            <footer>
+              <strong>Priya &amp; Barnaby</strong>
+              <span>Golden Retriever</span>
+            </footer>
+          </blockquote>
+        </div>
       </div>
     </section>
 
-    <!-- Booking / Contact Section -->
-    <section class="concierge section section-dark" id="booking">
-      <div class="container concierge-grid">
-        <div class="concierge-info">
-          <p class="eyebrow">Book a Visit</p>
-          <h2 class="section-title light">Save Your Pup’s <em>Spot</em></h2>
-          <p class="body-light">
-            Pick a service and preferred day below. We’ll confirm your exact drop-off time quickly by email or text.
-          </p>
+    <!-- FAQ Section -->
+    <section class="section faq-section" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-intro reveal">
+          <span class="section-tag">Good To Know</span>
+          <h2>Questions before your first visit?</h2>
+          <p>We’re happy to chat through coat goals, sensitive skin, or anxious rescue pups anytime.</p>
+          <a href="tel:+919876543210" class="text-link">Give us a call at +91 98765 43210 →</a>
+        </div>
 
-          <div class="info-list">
-            <div class="info-item">
-              <span class="info-label">Visit Us</span>
-              <p>412 Maplewood Avenue, Suite B<br />Free parking right out front</p>
+        <div class="faq-list reveal">
+          <div class="faq-item">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>What vaccinations are required?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>For everyone’s safety, we ask for up-to-date Rabies, DHPP, and Bordetella records before your first appointment. You can simply text us a photo from your vet or bring a copy at drop-off.</p>
             </div>
-            <div class="info-item">
-              <span class="info-label">Opening Hours</span>
-              <p>Tuesday – Saturday: 8:30 AM – 6:00 PM<br />Sunday: 10:00 AM – 4:00 PM (Closed Mondays)</p>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>My dog gets nervous at the groomer. Can you help?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>Absolutely. Our studio is cage-free and every stylist is Fear-Free Certified. We move at your dog’s pace, offer extra comfort breaks, and recommend starting with a calm Fresh Wash if they’re brand new.</p>
             </div>
-            <div class="info-item">
-              <span class="info-label">Say Hello</span>
-              <p>(555) 234-8910 &bull; hello@happyhoundstudio.com</p>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>How often should I book a grooming session?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>Most curly or long-coated breeds feel best on a 6–8 week haircut schedule with optional bath touch-ups in between. Double-coated breeds love seasonal De-Shed &amp; Revival visits every 8–10 weeks.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>How does your cancellation policy work?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>Because each appointment holds a dedicated one-on-one slot, we kindly ask for 24 hours’ notice to reschedule or cancel without a fee. Life happens—just reach out as soon as you can.</p>
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="booking-panel">
-          <form class="booking-form" id="inlineBookingForm" novalidate>
-            <div class="form-row">
-              <div class="field">
-                <label for="inlineService">Service</label>
-                <select id="inlineService" name="service" required></select>
-              </div>
-              <div class="field">
-                <label for="inlineSize">Dog Size</label>
-                <select id="inlineSize" name="size" required>
-                  <option value="small">Small (Under 10 kg)</option>
-                  <option value="medium" selected>Medium (10 – 20 kg)</option>
-                  <option value="large">Large (20+ kg)</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="field">
-                <label for="inlineDogName">Dog’s Name &amp; Breed</label>
-                <input type="text" id="inlineDogName" name="dogName" placeholder="e.g., Charlie, Golden Doodle" required />
-              </div>
-              <div class="field">
-                <label for="inlineOwnerName">Your Name</label>
-                <input type="text" id="inlineOwnerName" name="ownerName" placeholder="Your full name" required />
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="field">
-                <label for="inlineEmail">Email Address</label>
-                <input type="email" id="inlineEmail" name="email" placeholder="you@example.com" required />
-              </div>
-              <div class="field">
-                <label for="inlineDate">Preferred Date</label>
-                <input type="date" id="inlineDate" name="date" required />
-              </div>
-            </div>
-
-            <div class="addon-toggles">
-              <label class="toggle-chip">
-                <input type="checkbox" name="deshed" data-addon-price="499" />
-                <span>Extra De-Shedding (+&#8377;499)</span>
-              </label>
-              <label class="toggle-chip">
-                <input type="checkbox" name="pawbalm" data-addon-price="299" />
-                <span>Nail Grind &amp; Paw Balm (+&#8377;299)</span>
-              </label>
-            </div>
-
-            <div class="form-footer">
-              <div class="estimate-box">
-                <span>Estimated Total</span>
-                <strong id="inlineEstimate">&#8377;1,899</strong>
-              </div>
-              <button type="submit" class="btn btn-gold btn-lg">Request Appointment</button>
-            </div>
-          </form>
+    <!-- Bottom CTA Banner -->
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div>
+            <span class="cta-kicker">Ready for a fresh coat?</span>
+            <h2>Give your dog their calmest spa day yet.</h2>
+            <p>New clients receive a complimentary paw balm massage with their first Signature Groom.</p>
+          </div>
+          <div class="cta-actions">
+            <button class="btn btn-light btn-lg" data-open-booking>Book Your Pup’s Visit</button>
+            <span class="cta-note">No upfront payment required · Free 24h rescheduling</span>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <strong>HAPPY HOUND</strong>
-        <p>Calm, cage-free bath &amp; trim care for every pup.</p>
+  <footer class="site-footer" id="visit">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <a href="#top" class="brand footer-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="18" cy="18" r="18" fill="currentColor" opacity="0.16" />
+              <ellipse cx="18" cy="22.5" rx="6" ry="5" fill="currentColor" />
+              <ellipse cx="10.8" cy="16.2" rx="2.7" ry="3.4" transform="rotate(-18 10.8 16.2)" fill="currentColor" />
+              <ellipse cx="15.2" cy="11.6" rx="2.6" ry="3.3" transform="rotate(-6 15.2 11.6)" fill="currentColor" />
+              <ellipse cx="20.8" cy="11.6" rx="2.6" ry="3.3" transform="rotate(6 20.8 11.6)" fill="currentColor" />
+              <ellipse cx="25.2" cy="16.2" rx="2.7" ry="3.4" transform="rotate(18 25.2 16.2)" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="brand-text">Happy <span class="amp">Hound</span></span>
+        </a>
+        <p class="footer-about">A warm, cage-free neighborhood grooming studio dedicated to gentle handling, healthy coats, and very happy tails.</p>
       </div>
 
-      <form class="newsletter-form" id="newsletterForm">
-        <label for="newsletterEmail" class="sr-only">Sign up for seasonal offers</label>
-        <input type="email" id="newsletterEmail" placeholder="Seasonal tips &amp; offers (email)" required />
-        <button type="submit" class="btn btn-outline-light">Join</button>
-      </form>
+      <div>
+        <h4>Visit Us</h4>
+        <p>418 SE Hawthorne Blvd<br />Portland, OR 97214</p>
+        <p class="footer-contact">
+          <a href="tel:+919876543210">+91 98765 43210</a><br />
+          <a href="mailto:hello@happyhound.example">hello@happyhound.example</a>
+        </p>
+      </div>
+
+      <div>
+        <h4>Studio Hours</h4>
+        <ul class="hours-list">
+          <li><span>Tue – Fri</span><span>8:30 AM – 6:00 PM</span></li>
+          <li><span>Saturday</span><span>9:00 AM – 5:00 PM</span></li>
+          <li><span>Sunday</span><span>10:00 AM – 4:00 PM</span></li>
+          <li><span>Monday</span><span>Closed</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#services">Services &amp; Pricing</a></li>
+          <li><a href="#philosophy">Our Philosophy</a></li>
+          <li><a href="#gallery">Happy Pups</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
     </div>
+
     <div class="container footer-bottom">
-      <span>&copy; 2027 Happy Hound Bath &amp; Trim Studio. All rights reserved.</span>
-      <span id="newsletterMsg" class="newsletter-msg" role="status"></span>
+      <p>© <span id="year">2027</span> Happy Hound Studio. Portfolio demo concept.</p>
+      <div class="footer-socials" aria-label="Social media">
+        <a href="#top">Instagram</a>
+        <a href="#top">TikTok</a>
+        <a href="#top">Google Reviews</a>
+      </div>
     </div>
   </footer>
 
-  <!-- Booking Modal -->
-  <div class="modal" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle" hidden>
-    <div class="modal-backdrop" data-close-modal></div>
-    <div class="modal-dialog">
-      <button class="modal-close" data-close-modal aria-label="Close booking modal">&times;</button>
-      <div class="modal-header">
-        <p class="eyebrow eyebrow-dark">Happy Hound</p>
-        <h2 id="bookingModalTitle">Book an Appointment</h2>
+  <!-- Interactive Booking Request Modal -->
+  <div class="modal-overlay" id="bookingModal" hidden role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="closeModal" aria-label="Close booking form">&times;</button>
+
+      <div id="bookingFormView">
+        <span class="section-tag">Request an Appointment</span>
+        <h2 id="bookingModalTitle">Let’s pamper your pup.</h2>
+        <p class="modal-subtitle">Choose your preferences below and we’ll confirm your exact time by text within 2 hours.</p>
+
+        <form id="bookingForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ownerName">Your Name *</label>
+              <input type="text" id="ownerName" name="ownerName" placeholder="e.g., Jordan Rivera" required />
+            </div>
+            <div class="form-group">
+              <label for="dogName">Pup’s Name *</label>
+              <input type="text" id="dogName" name="dogName" placeholder="e.g., Milo" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="bookingService">Service Package</label>
+              <select id="bookingService" name="service">
+                <option value="The Signature Groom">The Signature Groom</option>
+                <option value="The Fresh Wash">The Fresh Wash</option>
+                <option value="De-Shed & Revival">De-Shed &amp; Revival</option>
+                <option value="Puppy’s First Spa">Puppy’s First Spa</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="bookingSize">Dog Size</label>
+              <select id="bookingSize" name="size">
+                <option value="small">Small (under 20 lbs)</option>
+                <option value="medium">Medium (20–50 lbs)</option>
+                <option value="large">Large (50–80 lbs)</option>
+                <option value="xl">XL (80+ lbs)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" name="phone" placeholder="+91 98765 00000" required />
+            </div>
+            <div class="form-group">
+              <label for="preferredDate">Preferred Date</label>
+              <input type="date" id="preferredDate" name="preferredDate" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Optional Add-Ons</label>
+            <div class="modal-addons-grid" id="modalAddons">
+              <label class="addon-check">
+                <input type="checkbox" name="addons" value="Nail Buff & Grind" data-price="350" />
+                <span>Nail Buff &amp; Grind</span>
+                <strong>+₹350</strong>
+              </label>
+              <label class="addon-check">
+                <input type="checkbox" name="addons" value="Mint Tooth Brushing" data-price="250" />
+                <span>Mint Tooth Brushing</span>
+                <strong>+₹250</strong>
+              </label>
+              <label class="addon-check">
+                <input type="checkbox" name="addons" value="Soothing Paw Balm" data-price="200" />
+                <span>Soothing Paw Balm</span>
+                <strong>+₹200</strong>
+              </label>
+              <label class="addon-check">
+                <input type="checkbox" name="addons" value="Blueberry Tear-Stain Facial" data-price="300" />
+                <span>Blueberry Facial</span>
+                <strong>+₹300</strong>
+              </label>
+            </div>
+          </div>
+
+          <div class="breakdown-card" aria-live="polite">
+            <div class="breakdown-header">
+              <span>Price Breakdown</span>
+              <span class="breakdown-duration" id="breakdownDuration">~110 min</span>
+            </div>
+            <ul class="breakdown-list" id="breakdownList"></ul>
+            <div class="breakdown-total">
+              <span>Estimated Total</span>
+              <strong id="modalEstimate">₹1,599</strong>
+            </div>
+            <p class="breakdown-why" id="breakdownWhy"></p>
+          </div>
+
+          <p class="form-error" id="formError" role="alert" hidden></p>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg">Send Booking Request</button>
+          <p class="demo-disclaimer">Demo booking form — no real appointment or charge is submitted.</p>
+        </form>
       </div>
-      <form class="booking-form" id="modalBookingForm" novalidate>
-        <div class="form-row">
-          <div class="field">
-            <label for="modalService">Service</label>
-            <select id="modalService" name="service" required></select>
-          </div>
-          <div class="field">
-            <label for="modalSize">Dog Size</label>
-            <select id="modalSize" name="size" required>
-              <option value="small">Small (Under 10 kg)</option>
-              <option value="medium" selected>Medium (10 – 20 kg)</option>
-              <option value="large">Large (20+ kg)</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="field">
-            <label for="modalDogName">Dog’s Name &amp; Breed</label>
-            <input type="text" id="modalDogName" name="dogName" placeholder="e.g., Charlie, Golden Doodle" required />
-          </div>
-          <div class="field">
-            <label for="modalOwnerName">Your Name</label>
-            <input type="text" id="modalOwnerName" name="ownerName" placeholder="Your full name" required />
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="field">
-            <label for="modalEmail">Email Address</label>
-            <input type="email" id="modalEmail" name="email" placeholder="you@example.com" required />
-          </div>
-          <div class="field">
-            <label for="modalDate">Preferred Date</label>
-            <input type="date" id="modalDate" name="date" required />
-          </div>
-        </div>
-        <div class="addon-toggles">
-          <label class="toggle-chip">
-            <input type="checkbox" name="deshed" data-addon-price="499" />
-            <span>Extra De-Shedding (+&#8377;499)</span>
-          </label>
-          <label class="toggle-chip">
-            <input type="checkbox" name="pawbalm" data-addon-price="299" />
-            <span>Nail Grind &amp; Paw Balm (+&#8377;299)</span>
-          </label>
-        </div>
-        <div class="form-footer">
-          <div class="estimate-box light-surface">
-            <span>Estimated Total</span>
-            <strong id="modalEstimate">&#8377;1,899</strong>
-          </div>
-          <button type="submit" class="btn btn-gold btn-lg">Confirm Request</button>
-        </div>
-      </form>
-    </div>
-  </div>
 
-  <!-- Gallery Lightbox Modal -->
-  <div class="modal" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
-    <div class="modal-backdrop" data-close-lightbox></div>
-    <div class="lightbox-dialog">
-      <button class="modal-close light" data-close-lightbox aria-label="Close photo">&times;</button>
-      <img id="lightboxImg" src="" alt="" />
-      <div class="lightbox-caption">
-        <p class="eyebrow" id="lightboxCredit"></p>
-        <h3 id="lightboxTitle"></h3>
-        <p id="lightboxNote"></p>
-        <button class="btn btn-gold" id="lightboxBookBtn">Book This Service</button>
+      <div id="bookingSuccessView" class="booking-success" hidden>
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h2>Request received!</h2>
+        <p id="successSummary">We can’t wait to welcome your pup to Happy Hound.</p>
+        <button class="btn btn-primary btn-lg" id="doneBookingBtn">Back to Site</button>
       </div>
     </div>
   </div>
 
-  <!-- Confirmation Modal -->
-  <div class="modal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" hidden>
-    <div class="modal-backdrop" data-close-confirm></div>
-    <div class="modal-dialog confirm-dialog">
-      <button class="modal-close" data-close-confirm aria-label="Close confirmation">&times;</button>
-      <span class="confirm-icon" aria-hidden="true">✦</span>
-      <p class="eyebrow eyebrow-dark">Request Received</p>
-      <h2 id="confirmTitle">We Can’t Wait to Meet Your Pup!</h2>
-      <p class="confirm-copy" id="confirmSummary"></p>
-      <div class="confirm-code" id="confirmCode">HH-2027-0000</div>
-      <p class="confirm-footnote">We’ll reach out shortly to confirm your exact drop-off time.</p>
-      <button class="btn btn-gold" data-close-confirm>Done</button>
-    </div>
-  </div>
-
-  <script src="app.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
